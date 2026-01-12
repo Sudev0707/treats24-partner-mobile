@@ -6,6 +6,9 @@ const colors = {
   bgOffWhitePrimary: '#F6F7F7',
   bgOffWhiteSecondary: '#FAFAFA',
 
+  // 
+  brandPrimaryOpacity: '#f4a8c328',
+
   /* Brand */
   brandPrimary: '#B81E55',
   brandPrimarySoft: '#ffefefff',

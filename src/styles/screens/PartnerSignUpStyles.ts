@@ -4,35 +4,36 @@ import fonts from '../../theme/fonts.ts';
 
 export const styles = StyleSheet.create({
   scrollContainer: {
-    // flexGrow: 1,
-    //  backgroundColor: colors.bgOffWhiteSecondary,
+    flexGrow: 1,
+    // backgroundColor: colors.brandPrimarySoft,
+    // paddingTop: 20,
   },
   container: {
     flex: 1,
     // backgroundColor: colors.background,
-     backgroundColor: colors.bgOffWhiteSecondary,
+    backgroundColor: colors.bgOffWhiteSecondary,
   },
   header: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
     paddingHorizontal: 20,
-    paddingTop: 40,
+    paddingTop: 20,
     paddingBottom: 10,
-    backgroundColor:colors.brandPrimary
+    backgroundColor: colors.brandPrimary,
   },
   headerLeft: {
     flex: 1,
   },
   restaurantName: {
     fontSize: 18,
-    fontFamily:fonts.family.medium,
+    fontFamily: fonts.family.medium,
     color: colors.darkBlack,
   },
   locationText: {
     fontSize: fonts.size.md,
     color: colors.darkBlack,
-    fontFamily:fonts.family.regular
+    fontFamily: fonts.family.regular,
   },
   notificationButton: {
     position: 'relative',
@@ -55,15 +56,15 @@ export const styles = StyleSheet.create({
   badgeText: {
     color: '#ff0000',
     fontSize: 12,
-    fontFamily:fonts.family.regular
+    fontFamily: fonts.family.regular,
   },
   backButton: {
     alignSelf: 'flex-start',
   },
   backButtonText: {
-    color: '#F97316',
-    fontSize: 18,
-    fontWeight: '600',
+    color: colors.brandPrimary,
+    fontSize: fonts.size.md,
+    fontFamily: fonts.family.medium,
   },
   innerContainer: {
     // alignItems: 'center',
@@ -83,9 +84,14 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.bgInput,
     borderRadius: 8,
     paddingHorizontal: 15,
-    marginBottom: 15,
+    marginBottom: 10,
     color: colors.darkBlack,
-    fontFamily:fonts.family.regular
+    fontFamily: fonts.family.regular,
+    borderWidth: 0.7,
+    borderColor: colors.borderLight,
+  },
+  inputFocused: {
+    borderColor: colors.brandPrimary,
   },
   button: {
     backgroundColor: colors.brandPrimary,
@@ -116,12 +122,13 @@ export const styles = StyleSheet.create({
     fontSize: 16,
     color: colors.darkBlack,
     marginBottom: 5,
-    fontFamily:fonts.family.regular
+    fontFamily: fonts.family.regular,
   },
   checkboxContainer: {
     flexDirection: 'row',
     alignItems: 'center',
     marginBottom: 20,
+    marginTop: 20,
   },
   checkbox: {
     width: 20,
@@ -144,7 +151,7 @@ export const styles = StyleSheet.create({
   checkboxText: {
     color: colors.darkBlack,
     fontSize: fonts.size.md,
-     fontFamily:fonts.family.regular
+    fontFamily: fonts.family.regular,
   },
   fssaiContainer: {
     marginBottom: 20,
@@ -154,7 +161,7 @@ export const styles = StyleSheet.create({
     marginBottom: 10,
   },
   fssaiButton: {
-   backgroundColor: colors.brandPrimary,
+    backgroundColor: colors.brandPrimary,
     paddingVertical: 10,
     paddingHorizontal: 20,
     borderRadius: 8,
@@ -174,7 +181,7 @@ export const styles = StyleSheet.create({
     color: colors.brandPrimary,
     fontSize: fonts.size.md,
     textDecorationLine: 'underline',
-    fontFamily:fonts.family.regular
+    fontFamily: fonts.family.regular,
   },
   bankSelectionInput: {
     width: '100%',
@@ -189,39 +196,39 @@ export const styles = StyleSheet.create({
   },
   bankSelectionText: {
     color: colors.darkBlack,
-     fontFamily:fonts.family.regular
+    fontFamily: fonts.family.regular,
   },
   bankSelectionTextPlaceholder: {
     color: '#999',
-    fontFamily:fonts.family.regular
+    fontFamily: fonts.family.regular,
   },
   errorText: {
-    color: '#ff0000',
+    // color: '#ff0000',
+    color: colors.danger,
     fontSize: fonts.size.sm,
     marginTop: 0,
     marginBottom: 10,
-    fontFamily:fonts.family.regular
+    fontFamily: fonts.family.regular,
   },
   subtitle: {
     fontSize: 18,
     color: colors.darkBlack,
     marginBottom: 30,
     textAlign: 'center',
-     fontFamily:fonts.family.regular,
+    fontFamily: fonts.family.regular,
   },
   detailSection: {
     backgroundColor: colors.background,
     borderRadius: 12,
     // padding: 20,
     marginBottom: 20,
-    elevation:2,
-    overflow:'hidden',
-    borderWidth:1,
-    borderColor:colors.borderLight
-
+    elevation: 2,
+    overflow: 'hidden',
+    borderWidth: 1,
+    borderColor: colors.borderLight,
   },
-  innerDetailSection:{
- padding: 20,
+  innerDetailSection: {
+    padding: 20,
   },
   sectionTitle: {
     fontSize: 20,
@@ -239,21 +246,80 @@ export const styles = StyleSheet.create({
   detailLabel: {
     fontSize: fonts.size.md,
     color: colors.darkBlack,
-    fontFamily:fonts.family.regular,
+    fontFamily: fonts.family.regular,
     flex: 1,
   },
   detailValue: {
     fontSize: fonts.size.md,
     color: colors.textSecondary,
-    fontFamily:fonts.family.regular,
+    fontFamily: fonts.family.regular,
     flex: 2,
     textAlign: 'right',
   },
-  reviewText:{
-    backgroundColor:colors.brandPrimarySoft,
-    padding:6,
-    color:colors.textSecondary,
-    fontFamily:fonts.family.regular,
-    fontSize:fonts.size.sm
-  }
+  reviewText: {
+    backgroundColor: colors.brandPrimarySoft,
+    padding: 6,
+    color: colors.textSecondary,
+    fontFamily: fonts.family.regular,
+    fontSize: fonts.size.sm,
+  },
+  statusSection: {
+    backgroundColor: colors.brandPrimary,
+    // borderRadius: 12,
+    paddingHorizontal: 20,
+    marginBottom: 20,
+    paddingVertical: 20,
+
+    // elevation: 2,
+    // borderWidth: 1,
+    // borderColor: colors.borderLight,
+    // flexDirection: 'row',
+    // alignItems: 'center',
+    // justifyContent: 'space-between',
+  },
+  statusTitle: {
+    fontSize: fonts.size.lg,
+    fontFamily: fonts.family.medium,
+    color: colors.background,
+    // marginBottom: 4,
+  },
+  statusText: {
+    fontSize: fonts.size.md,
+    color: colors.background,
+    fontFamily: fonts.family.regular,
+    // marginBottom: 15,
+  },
+  statusSwitchContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+  },
+  statusInnerView: {
+    borderRadius: 15,
+    padding: 9,
+    backgroundColor: colors.brandPrimaryOpacity,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+  },
+  openRestro: {
+    backgroundColor:  '#23b54581',
+    color: colors.textInverse,
+    paddingHorizontal: 8,
+    paddingTop: 5,
+    borderRadius: 12,
+    fontSize: fonts.size.sm,
+    fontFamily: fonts.family.medium,
+    marginLeft: 10,
+  },
+  closeRestro: {
+    backgroundColor: '#dc354692',
+    color: colors.textInverse,
+    paddingHorizontal: 8,
+    paddingTop: 5,
+    borderRadius: 12,
+    fontSize: fonts.size.sm,
+    fontFamily: fonts.family.medium,
+    marginLeft: 10,
+  },
 });

@@ -5,15 +5,12 @@ import * as Screens from './screens';
 
 const Stack = createNativeStackNavigator<AppStackParamList>();
 
-// export type AppStackParamList = {
-//   PartnerDashBoard: undefined;
-  
-// };
-
 const AppRoutes = () => {
   return (
-    <Stack.Navigator screenOptions={{ headerShown: false }}  >    
-      <Stack.Screen name="PartnerDashBoard" component={Screens.PartnerDashBoard} />
+    <Stack.Navigator screenOptions={{ headerShown: false }} initialRouteName="TabNavigator">
+
+      <Stack.Screen name="Dashboard" component={Screens.PartnerDashBoard} />
+       <Stack.Screen name="TabNavigator" component={Screens.TabNavigator} />
     </Stack.Navigator>
   );
 };

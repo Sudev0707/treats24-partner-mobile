@@ -1,5 +1,3 @@
-
-
 import React, { useState } from 'react';
 import {
   View,
@@ -8,26 +6,25 @@ import {
   TouchableOpacity,
   Image,
   StatusBar,
+  Switch,
 } from 'react-native';
-import { NativeStackScreenProps } from '@react-navigation/native-stack';
-import type { RootStackParamList, AppStackParamList } from '../navigation/types';
 import { styles } from '../styles/screens/PartnerSignUpStyles';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import colors from '../theme/colors';
 import fonts from '../theme/fonts';
 import { useAppSelector } from '../store/hooks';
+import Icon from 'react-native-vector-icons/MaterialIcons';
 
-type Props = NativeStackScreenProps<AppStackParamList, 'PartnerDashBoard'>;
-
-const PartnerDashBoard: React.FC<Props> = ({ navigation, route }) => {
+const PartnerDashBoard: React.FC = () => {
   const [isMenuModalVisible, setIsMenuModalVisible] = useState(false);
   const [notificationCount, setNotificationCount] = useState(5);
   const [isActive, setIsActive] = useState(false);
+  const [isAcceptingOrders, setIsAcceptingOrders] = useState(true);
   // setIsActive(!isActive)
 
   const partnerData = useAppSelector(state => state.partner);
-  console.log('partnerData: ',partnerData);
-  
+  console.log('partnerData: ', partnerData);
+
   const {
     name,
     addressOne,
@@ -46,7 +43,6 @@ const PartnerDashBoard: React.FC<Props> = ({ navigation, route }) => {
     accountHolder,
   } = partnerData;
 
-
   const handleViewMenu = () => {
     // TODO: Navigate to menu management screen
     console.log('View Menu pressed');
@@ -60,7 +56,7 @@ const PartnerDashBoard: React.FC<Props> = ({ navigation, route }) => {
   const handleLogout = () => {
     // TODO: Implement logout logic
     console.log('Logout pressed');
-    navigation.goBack();
+    // navigation.goBack(); // Removed since no navigation prop in tab screen
   };
 
   return (
@@ -77,10 +73,18 @@ const PartnerDashBoard: React.FC<Props> = ({ navigation, route }) => {
       />
       <View style={styles.header}>
         <View style={styles.headerLeft}>
-          <Text style={styles.restaurantName}>{name}</Text>
-          <Text style={styles.locationText}>
-            {city}, {district}
-          </Text>
+          <View style={{flexDirection:'row'}} >
+            <Text style={styles.restaurantName}>{name}</Text>
+            <Text style={isAcceptingOrders ? styles.openRestro: styles.closeRestro} > {isAcceptingOrders ? 'OPEN' : 'CLOSE'}</Text>
+          </View>
+
+
+          <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+            <Icon name="location-on" size={16} color="#FFFFFF" />
+            <Text style={styles.locationText}>
+              {city}, {district}
+            </Text>
+          </View>
         </View>
         <TouchableOpacity style={styles.notificationButton}>
           <Image
@@ -94,14 +98,34 @@ const PartnerDashBoard: React.FC<Props> = ({ navigation, route }) => {
           )}
         </TouchableOpacity>
       </View>
-      <SafeAreaView style={styles.container}>
-        <ScrollView contentContainerStyle={styles.scrollContainer}>
-          <View style={styles.innerContainer}>
-            {/* <Text style={styles.title}>Partner Dashboard</Text> */}
-            {/* <Text style={styles.subtitle}>Welcome back, {name}!</Text> */}
+      {/* <SafeAreaView style={styles.container}> */}
+      <ScrollView contentContainerStyle={styles.scrollContainer}>
+        <View style={styles.statusSection}>
+          <View style={styles.statusInnerView}>
+            <View>
+              <Text style={styles.statusTitle}>Restaurant Status</Text>
+              <Text style={styles.statusText}>
+                {isAcceptingOrders
+                  ? 'Accepting orders'
+                  : 'Not accepting orders'}
+              </Text>
+            </View>
+            <View style={styles.statusSwitchContainer}>
+              <Switch
+                value={isAcceptingOrders}
+                onValueChange={setIsAcceptingOrders}
+              />
+            </View>
+          </View>
+        </View>
 
-            <View style={styles.detailSection}>
-              <View style={styles.innerDetailSection} >
+        {/*  */}
+        <View style={styles.innerContainer}>
+          {/* <Text style={styles.title}>Partner Dashboard</Text> */}
+          {/* <Text style={styles.subtitle}>Welcome back, {name}!</Text> */}
+
+          <View style={styles.detailSection}>
+            <View style={styles.innerDetailSection}>
               {/* <Text style={styles.sectionTitle}>Profile Overview</Text> */}
               <View style={styles.detailRow}>
                 <Text style={styles.detailLabel}>Restaurant:</Text>
@@ -133,17 +157,16 @@ const PartnerDashBoard: React.FC<Props> = ({ navigation, route }) => {
                   </Text>
                 </TouchableOpacity>
               </View>
-              </View>
-             
-                {!isActive && (
-                <Text style={styles.reviewText}>
-                  Your restaurant is under review. Our team is verifying the
-                  details and will activate it soon.
-                </Text>
-              )}
-            
+            </View>
 
-              {/* <View style={styles.buttonContainer}>
+            {!isActive && (
+              <Text style={styles.reviewText}>
+                Your restaurant is under review. Our team is verifying the
+                details and will activate it soon.
+              </Text>
+            )}
+
+            {/* <View style={styles.buttonContainer}>
                 <TouchableOpacity
                   style={[styles.button, { flex: 1, marginHorizontal: 5 }]}
                   onPress={handleEditProfile}
@@ -164,10 +187,9 @@ const PartnerDashBoard: React.FC<Props> = ({ navigation, route }) => {
                   <Text style={styles.buttonText}>View Menu</Text>
                 </TouchableOpacity>
               </View> */}
-            </View>
-            
+          </View>
 
-            {/* <View style={styles.detailSection}>
+          {/* <View style={styles.detailSection}>
             <Text style={styles.sectionTitle}>Restaurant Information</Text>
             <View style={styles.detailRow}>
               <Text style={styles.detailLabel}>Restaurant Name:</Text>
@@ -189,7 +211,7 @@ const PartnerDashBoard: React.FC<Props> = ({ navigation, route }) => {
             </View>
           </View> */}
 
-            {/* <View style={styles.detailSection}>
+          {/* <View style={styles.detailSection}>
             <Text style={styles.sectionTitle}>Business Details</Text>
             <View style={styles.detailRow}>
               <Text style={styles.detailLabel}>GST Number:</Text>
@@ -203,7 +225,7 @@ const PartnerDashBoard: React.FC<Props> = ({ navigation, route }) => {
             </View>
           </View> */}
 
-            {/* <View style={styles.detailSection}>
+          {/* <View style={styles.detailSection}>
             <Text style={styles.sectionTitle}>Banking Information</Text>
             <View style={styles.detailRow}>
               <Text style={styles.detailLabel}>Bank Name:</Text>
@@ -222,10 +244,10 @@ const PartnerDashBoard: React.FC<Props> = ({ navigation, route }) => {
               <Text style={styles.detailValue}>{accountHolder}</Text>
             </View>
           </View> */}
-          </View>
-        </ScrollView>
+        </View>
+      </ScrollView>
 
-        {/* <PartnerMenuModal
+      {/* <PartnerMenuModal
           visible={isMenuModalVisible}
           onClose={() => setIsMenuModalVisible(false)}
           onEditProfile={handleEditProfile}
@@ -235,7 +257,7 @@ const PartnerDashBoard: React.FC<Props> = ({ navigation, route }) => {
           partnerName={name}
           partnerEmail={email}
         /> */}
-      </SafeAreaView>
+      {/* </SafeAreaView> */}
     </>
   );
 };
