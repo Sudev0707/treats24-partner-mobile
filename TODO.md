@@ -1,0 +1,2 @@
+- [ ] Add 'BankSelection' to AuthStackParamList in types.ts
+- [ ] Update AuthRoutes.tsx: import components directly, change second screen to 'BankSelection', remove unused imports
