@@ -8,7 +8,7 @@ import {
   StatusBar,
   Switch,
 } from 'react-native';
-import { styles } from '../styles/screens/PartnerSignUpStyles';
+import { styles } from '../styles/screens/PartnerDashboardStyles';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import colors from '../theme/colors';
 import fonts from '../theme/fonts';

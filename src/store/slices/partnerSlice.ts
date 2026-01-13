@@ -14,6 +14,8 @@ export interface PartnerData {
   businessLicense: string;
   hasFssaiLicense: boolean | null;
   fssaiLicenseNumber: string;
+  hasGST: boolean | null;
+  panNumber: string;
   bankName: string;
   ifscCode: string;
   accountNo: string;
@@ -34,6 +36,8 @@ const initialState: PartnerData = {
   businessLicense: '',
   hasFssaiLicense: null,
   fssaiLicenseNumber: '',
+  hasGST: null,
+  panNumber: '',
   bankName: '',
   ifscCode: '',
   accountNo: '',

@@ -1,4 +1,3 @@
-
 import React, { useState, useEffect } from 'react';
 import {
   View,
@@ -17,7 +16,14 @@ import type {
   AuthStackParamList,
   RootStackParamList,
 } from '../../navigation/types';
-import { validateInput, validateRestaurantName, validateAddress, validateCity, validatePinCode, validateContactNumber } from '../../utils/validation';
+import {
+  validateInput,
+  validateRestaurantName,
+  validateAddress,
+  validateCity,
+  validatePinCode,
+  validateContactNumber,
+} from '../../utils/validation';
 import colors from '../../theme/colors';
 import { useAppDispatch, useAppSelector } from '../../store/hooks';
 import {
@@ -55,6 +61,7 @@ const PartnerSignUp: React.FC<Props> = ({ navigation, route }) => {
   const [accountHolder, setAccountHolder] = useState('');
   const [hasFssaiLicense, setHasFssaiLicense] = useState<boolean | null>(null);
   const [fssaiLicenseNumber, setFssaiLicenseNumber] = useState('');
+  const [panNumber, setPanNumber] = useState('');
   const [focusedInput, setFocusedInput] = useState<string | null>(null);
 
   // Error states
@@ -74,6 +81,7 @@ const PartnerSignUp: React.FC<Props> = ({ navigation, route }) => {
   const [ifscCodeError, setIfscCodeError] = useState('');
   const [accountNoError, setAccountNoError] = useState('');
   const [accountHolderError, setAccountHolderError] = useState('');
+  const [panNumberError, setPanNumberError] = useState('');
 
   useEffect(() => {
     if (route.params?.selectedBank) {
@@ -203,9 +211,15 @@ const PartnerSignUp: React.FC<Props> = ({ navigation, route }) => {
     return result.value;
   };
 
+  const validatePanNumber = (value: string) => {
+    const result = validateInput(value, 'text');
+    setPanNumberError(result.error || '');
+    return result.value;
+  };
+
   const handleNext = () => {
-     setCurrentStep(2);
-     return
+    setCurrentStep(2);
+    return;
 
     const isNameValid = validateName(name);
     const isAddressOneValid = validateAddressOne(addressOne);
@@ -271,30 +285,7 @@ const PartnerSignUp: React.FC<Props> = ({ navigation, route }) => {
 
   //   ===
   const handleSignUp = () => {
-    const rootNavigation = navigation.getParent();
-    if (rootNavigation) {
-      rootNavigation.navigate('App', {
-        screen: 'PartnerDashBoard',
-        params: {
-          name,
-          addressOne,
-          addressTwo,
-          city,
-          district,
-          pinCode,
-          email,
-          contact,
-          businessLicense,
-          hasFssaiLicense,
-          fssaiLicenseNumber,
-          bankName,
-          ifscCode,
-          accountNo,
-          accountHolder,
-        },
-      });
-    }
-    return;
+  
 
     const isBusinessLicenseValid = validateBusinessLicense(businessLicense);
     const isBankNameValid = validateBankName(bankName);
@@ -350,6 +341,8 @@ const PartnerSignUp: React.FC<Props> = ({ navigation, route }) => {
         businessLicense,
         hasFssaiLicense,
         fssaiLicenseNumber,
+        hasGST: null,
+        panNumber,
         bankName,
         ifscCode,
         accountNo,
@@ -360,15 +353,14 @@ const PartnerSignUp: React.FC<Props> = ({ navigation, route }) => {
     // TODO: Implement sign up logic
     // Alert.alert('Success', 'Sign up successful');
 
-     // TODO: Implement sign up logic
+    // TODO: Implement sign up logic
     // Alert.alert('Success', 'Sign up successful');
-    // const rootNavigation = navigation.getParent();
-    // if (rootNavigation) {
-    //   rootNavigation.navigate('App', {
-    //     screen: 'PartnerDashBoard',
-    //   });
-    // }
-
+    const rootNavigation = navigation.getParent();
+    if (rootNavigation) {
+      rootNavigation.navigate('App', {
+        screen: 'PartnerDashBoard',
+      });
+    }
   };
 
   return (
@@ -399,7 +391,10 @@ const PartnerSignUp: React.FC<Props> = ({ navigation, route }) => {
               <>
                 <Label text="Restaurant name" required={true} />
                 <TextInput
-                  style={[styles.input, focusedInput === 'name' && styles.inputFocused]}
+                  style={[
+                    styles.input,
+                    focusedInput === 'name' && styles.inputFocused,
+                  ]}
                   placeholder="Restaurant Name"
                   placeholderTextColor="#999"
                   value={name}
@@ -417,7 +412,10 @@ const PartnerSignUp: React.FC<Props> = ({ navigation, route }) => {
 
                 <Label text="Address one" required={true} />
                 <TextInput
-                  style={[styles.input, focusedInput === 'addressOne' && styles.inputFocused]}
+                  style={[
+                    styles.input,
+                    focusedInput === 'addressOne' && styles.inputFocused,
+                  ]}
                   placeholder="Address Line 1"
                   placeholderTextColor="#999"
                   value={addressOne}
@@ -432,10 +430,13 @@ const PartnerSignUp: React.FC<Props> = ({ navigation, route }) => {
                 {addressOneError ? (
                   <Text style={styles.errorText}>{addressOneError}</Text>
                 ) : null}
-                
+
                 <Label text="Address two" />
                 <TextInput
-                  style={[styles.input, focusedInput === 'addressTwo' && styles.inputFocused]}
+                  style={[
+                    styles.input,
+                    focusedInput === 'addressTwo' && styles.inputFocused,
+                  ]}
                   placeholder="Address Line 2"
                   placeholderTextColor="#999"
                   value={addressTwo}
@@ -450,9 +451,12 @@ const PartnerSignUp: React.FC<Props> = ({ navigation, route }) => {
                 {addressTwoError ? (
                   <Text style={styles.errorText}>{addressTwoError}</Text>
                 ) : null}
-                <Label text="City"   required={true} />
+                <Label text="City" required={true} />
                 <TextInput
-                  style={[styles.input, focusedInput === 'city' && styles.inputFocused]}
+                  style={[
+                    styles.input,
+                    focusedInput === 'city' && styles.inputFocused,
+                  ]}
                   placeholder="City"
                   placeholderTextColor="#999"
                   value={city}
@@ -467,9 +471,12 @@ const PartnerSignUp: React.FC<Props> = ({ navigation, route }) => {
                 {cityError ? (
                   <Text style={styles.errorText}>{cityError}</Text>
                 ) : null}
-                <Label text="District"  required={true} />
+                <Label text="District" required={true} />
                 <TextInput
-                  style={[styles.input, focusedInput === 'district' && styles.inputFocused]}
+                  style={[
+                    styles.input,
+                    focusedInput === 'district' && styles.inputFocused,
+                  ]}
                   placeholder="District"
                   placeholderTextColor="#999"
                   value={district}
@@ -485,9 +492,12 @@ const PartnerSignUp: React.FC<Props> = ({ navigation, route }) => {
                   <Text style={styles.errorText}>{districtError}</Text>
                 ) : null}
 
-                <Label text="Pin Code"  required={true}/>
+                <Label text="Pin Code" required={true} />
                 <TextInput
-                  style={[styles.input, focusedInput === 'pinCode' && styles.inputFocused]}
+                  style={[
+                    styles.input,
+                    focusedInput === 'pinCode' && styles.inputFocused,
+                  ]}
                   placeholder="Pin Code"
                   placeholderTextColor="#999"
                   value={pinCode}
@@ -502,9 +512,12 @@ const PartnerSignUp: React.FC<Props> = ({ navigation, route }) => {
                 {pinCodeError ? (
                   <Text style={styles.errorText}>{pinCodeError}</Text>
                 ) : null}
-                <Label text="Email"  required={true}/>
+                <Label text="Email" required={true} />
                 <TextInput
-                  style={[styles.input, focusedInput === 'email' && styles.inputFocused]}
+                  style={[
+                    styles.input,
+                    focusedInput === 'email' && styles.inputFocused,
+                  ]}
                   placeholder="Email"
                   placeholderTextColor="#999"
                   value={email}
@@ -520,9 +533,12 @@ const PartnerSignUp: React.FC<Props> = ({ navigation, route }) => {
                 {emailError ? (
                   <Text style={styles.errorText}>{emailError}</Text>
                 ) : null}
-                <Label text="Contact"  required={true} />
+                <Label text="Contact" required={true} />
                 <TextInput
-                  style={[styles.input, focusedInput === 'contact' && styles.inputFocused]}
+                  style={[
+                    styles.input,
+                    focusedInput === 'contact' && styles.inputFocused,
+                  ]}
                   placeholder="Contact Number"
                   placeholderTextColor="#999"
                   value={contact}
@@ -538,9 +554,12 @@ const PartnerSignUp: React.FC<Props> = ({ navigation, route }) => {
                 {contactError ? (
                   <Text style={styles.errorText}>{contactError}</Text>
                 ) : null}
-                <Label text="Password"  required={true} />
+                <Label text="Password" required={true} />
                 <TextInput
-                  style={[styles.input, focusedInput === 'password' && styles.inputFocused]}
+                  style={[
+                    styles.input,
+                    focusedInput === 'password' && styles.inputFocused,
+                  ]}
                   placeholder="Password"
                   placeholderTextColor="#999"
                   value={password}
@@ -555,9 +574,12 @@ const PartnerSignUp: React.FC<Props> = ({ navigation, route }) => {
                 {passwordError ? (
                   <Text style={styles.errorText}>{passwordError}</Text>
                 ) : null}
-                <Label text="Confirm Password"  required={true} />
+                <Label text="Confirm Password" required={true} />
                 <TextInput
-                  style={[styles.input, focusedInput === 'confirmPassword' && styles.inputFocused]}
+                  style={[
+                    styles.input,
+                    focusedInput === 'confirmPassword' && styles.inputFocused,
+                  ]}
                   placeholder="Confirm Password"
                   placeholderTextColor="#999"
                   value={confirmPassword}
@@ -584,7 +606,7 @@ const PartnerSignUp: React.FC<Props> = ({ navigation, route }) => {
                   >
                     {isChecked && <Text style={styles.checkmark}>✓</Text>}
                   </View>
-                  <View style={{flexDirection: 'row', alignItems: 'center'}}>
+                  <View style={{ flexDirection: 'row', alignItems: 'center' }}>
                     <Text style={styles.checkboxText}>
                       Ensure all the info are correct
                     </Text>
@@ -602,8 +624,12 @@ const PartnerSignUp: React.FC<Props> = ({ navigation, route }) => {
             ) : (
               <>
                 <Label text="GST No." />
+                {/* yes/no  */}
                 <TextInput
-                  style={[styles.input, focusedInput === 'businessLicense' && styles.inputFocused]}
+                  style={[
+                    styles.input,
+                    focusedInput === 'businessLicense' && styles.inputFocused,
+                  ]}
                   placeholder="GST Number"
                   placeholderTextColor="#999"
                   value={businessLicense}
@@ -618,6 +644,7 @@ const PartnerSignUp: React.FC<Props> = ({ navigation, route }) => {
                 {businessLicenseError ? (
                   <Text style={styles.errorText}>{businessLicenseError}</Text>
                 ) : null}
+
 
                 <View style={styles.fssaiContainer}>
                   <Text style={styles.label}>FSSAI License</Text>
@@ -645,7 +672,11 @@ const PartnerSignUp: React.FC<Props> = ({ navigation, route }) => {
                     <>
                       <Label text="FSSAI License Number" />
                       <TextInput
-                        style={[styles.input, focusedInput === 'fssaiLicenseNumber' && styles.inputFocused]}
+                        style={[
+                          styles.input,
+                          focusedInput === 'fssaiLicenseNumber' &&
+                            styles.inputFocused,
+                        ]}
                         placeholder="FSSAI License Number"
                         placeholderTextColor="#999"
                         value={fssaiLicenseNumber}
@@ -672,6 +703,29 @@ const PartnerSignUp: React.FC<Props> = ({ navigation, route }) => {
                     </TouchableOpacity>
                   )}
                 </View>
+                <Label text="PAN Number" />
+                <TextInput
+                  style={[
+                    styles.input,
+                    focusedInput === 'panNumber' && styles.inputFocused,
+                  ]}
+                  placeholder="PAN Number"
+                  placeholderTextColor="#999"
+                  value={panNumber}
+                  onChangeText={setPanNumber}
+                  onFocus={() => setFocusedInput('panNumber')}
+                  onBlur={() => {
+                    setFocusedInput(null);
+                    validatePanNumber(panNumber);
+                  }}
+                  autoCapitalize="characters"
+                  maxLength={10}
+                />
+                {panNumberError ? (
+                  <Text style={styles.errorText}>{panNumberError}</Text>
+                ) : null}
+
+                
 
                 {/* banking info */}
                 <Label text="Bank Name" />
@@ -695,12 +749,19 @@ const PartnerSignUp: React.FC<Props> = ({ navigation, route }) => {
 
                 <Label text="IFSC Code" />
                 <TextInput
-                  style={styles.input}
+                  style={[
+                    styles.input,
+                    focusedInput === 'IFSC_Code' && styles.inputFocused,
+                  ]}
                   placeholder="IFSC Code"
                   placeholderTextColor="#999"
                   value={ifscCode}
                   onChangeText={setIfscCode}
-                  onBlur={() => validateIfscCode(ifscCode)}
+                  onFocus={() => setFocusedInput('IFSC_Code')}
+                  onBlur={() => {
+                    setFocusedInput(null);
+                    validateIfscCode(ifscCode);
+                  }}
                   autoCapitalize="characters"
                 />
                 {ifscCodeError ? (
@@ -708,7 +769,10 @@ const PartnerSignUp: React.FC<Props> = ({ navigation, route }) => {
                 ) : null}
                 <Label text="Account no." />
                 <TextInput
-                  style={[styles.input, focusedInput === 'accountNo' && styles.inputFocused]}
+                  style={[
+                    styles.input,
+                    focusedInput === 'accountNo' && styles.inputFocused,
+                  ]}
                   placeholder="Account Number"
                   placeholderTextColor="#999"
                   value={accountNo}
@@ -725,12 +789,19 @@ const PartnerSignUp: React.FC<Props> = ({ navigation, route }) => {
                 ) : null}
                 <Label text="Account Holder" />
                 <TextInput
-                  style={styles.input}
+                  style={[
+                    styles.input,
+                    focusedInput === 'accountHolder' && styles.inputFocused,
+                  ]}
                   placeholder="Account Holder Name"
                   placeholderTextColor="#999"
                   value={accountHolder}
                   onChangeText={setAccountHolder}
-                  onBlur={() => validateAccountHolder(accountHolder)}
+                  onFocus={() => setFocusedInput('accountHolder')}
+                  onBlur={() => {
+                    setFocusedInput(null);
+                    validateAccountHolder(accountHolder);
+                  }}
                   autoCapitalize="words"
                 />
                 {accountHolderError ? (
