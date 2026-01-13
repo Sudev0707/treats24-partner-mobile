@@ -1,6 +1,0 @@
-- [ ] Update src/store/slices/partnerSlice.ts: Add hasGST (boolean | null) and panNumber (string) to PartnerData interface and initialState.
-- [ ] Update src/utils/validation.ts: Add validateGST and validatePAN functions.
-- [ ] Update src/screens/auth/PartnerSignUp.tsx: Add state for hasGST and panNumber, and their errors.
-- [ ] Update src/screens/auth/PartnerSignUp.tsx: Add validation functions for GST and PAN.
-- [ ] Update src/screens/auth/PartnerSignUp.tsx: Replace GST input with yes/no buttons and conditional rendering.
-- [ ] Update src/screens/auth/PartnerSignUp.tsx: Update useEffect, handleSignUp, and save functions to include new fields.

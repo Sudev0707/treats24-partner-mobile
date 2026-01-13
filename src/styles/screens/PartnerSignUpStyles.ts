@@ -11,7 +11,7 @@ export const styles = StyleSheet.create({
   scrollContainer: {
     flexGrow: 1,
     // backgroundColor: colors.brandPrimarySoft,
-    // paddingTop: 20,
+    paddingTop: 20,
   },
   header: {
     flexDirection: 'row',
@@ -22,7 +22,7 @@ export const styles = StyleSheet.create({
     paddingBottom: 10,
     backgroundColor: colors.brandPrimary,
   },
-    innerContainer: {
+  innerContainer: {
     // alignItems: 'center',
     paddingHorizontal: 20,
     paddingBottom: 40,
@@ -78,6 +78,9 @@ export const styles = StyleSheet.create({
     fontSize: 18,
     fontWeight: '600',
   },
+  buttonDisabled: {
+    opacity: 0.5,
+  },
   signInLink: {
     color: '#F97316',
     fontSize: 16,
@@ -120,28 +123,34 @@ export const styles = StyleSheet.create({
     fontFamily: fonts.family.regular,
   },
   fssaiContainer: {
-    marginBottom: 20,
+    marginBottom: 10,
   },
   fssaiButtons: {
     flexDirection: 'row',
     marginBottom: 10,
   },
   fssaiButton: {
-    backgroundColor: colors.brandPrimary,
-    paddingVertical: 10,
+    // backgroundColor: colors.brandPrimary,
+    paddingVertical: 6,
     paddingHorizontal: 20,
     borderRadius: 8,
     marginRight: 10,
+    borderWidth: 1,
+    borderColor: colors.brandPrimary,
   },
   fssaiButtonSelected: {
-    backgroundColor: '#F97316',
+    backgroundColor: colors.brandPrimary,
   },
   fssaiButtonText: {
+    color: colors.brandPrimary,
+    fontSize: fonts.size.md,
+    fontFamily: fonts.family.regular,
+  },
+  fssaiButtonTextSelected: {
     color: '#FFFFFF',
-    fontSize: 16,
   },
   link: {
-    marginTop: 10,
+    marginBottom: 10,
   },
   linkText: {
     color: colors.brandPrimary,

@@ -26,9 +26,10 @@ export const styles = StyleSheet.create({
     color: colors.darkBlack,
   },
   locationText: {
-    fontSize: fonts.size.md,
+    fontSize: fonts.size.sm,
     color: colors.darkBlack,
     fontFamily: fonts.family.regular,
+    marginLeft:5
   },
   notificationButton: {
     position: 'relative',
@@ -76,13 +77,13 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    marginBottom: 10,
+    marginBottom: 5,
     flexWrap: 'wrap',
   },
   detailLabel: {
     fontSize: fonts.size.md,
     color: colors.darkBlack,
-    fontFamily: fonts.family.regular,
+    fontFamily: fonts.family.medium,
     flex: 1,
   },
   detailValue: {
@@ -91,11 +92,12 @@ export const styles = StyleSheet.create({
     fontFamily: fonts.family.regular,
     flex: 2,
     textAlign: 'right',
+  
   },
   reviewText: {
     backgroundColor: colors.brandPrimarySoft,
     padding: 6,
-    color: colors.textSecondary,
+    color: colors.darkBlack,
     fontFamily: fonts.family.regular,
     fontSize: fonts.size.sm,
   },
@@ -121,7 +123,7 @@ export const styles = StyleSheet.create({
   },
   statusText: {
     fontSize: fonts.size.md,
-    color: colors.background,
+    color: colors.textDisabled,
     fontFamily: fonts.family.regular,
     // marginBottom: 15,
   },
@@ -131,7 +133,7 @@ export const styles = StyleSheet.create({
     justifyContent: 'space-between',
   },
   statusInnerView: {
-    borderRadius: 15,
+    borderRadius: 10,
     padding: 9,
     backgroundColor: colors.brandPrimaryOpacity,
     flexDirection: 'row',

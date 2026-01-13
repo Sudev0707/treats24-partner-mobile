@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo, useCallback } from 'react';
 import {
   View,
   Text,
@@ -40,7 +40,7 @@ const PartnerSignUp: React.FC<Props> = ({ navigation, route }) => {
   const dispatch = useAppDispatch();
   const partnerData = useAppSelector(state => state.partner);
 
-  console.log('partnerData: ', partnerData);
+
   const [name, setName] = useState('');
   const [addressOne, setAddressOne] = useState('');
   const [addressTwo, setAddressTwo] = useState('');
@@ -60,6 +60,7 @@ const PartnerSignUp: React.FC<Props> = ({ navigation, route }) => {
   const [accountNo, setAccountNo] = useState('');
   const [accountHolder, setAccountHolder] = useState('');
   const [hasFssaiLicense, setHasFssaiLicense] = useState<boolean | null>(null);
+  const [hasGST, setHasGST] = useState<boolean | null>(null);
   const [fssaiLicenseNumber, setFssaiLicenseNumber] = useState('');
   const [panNumber, setPanNumber] = useState('');
   const [focusedInput, setFocusedInput] = useState<string | null>(null);
@@ -217,40 +218,45 @@ const PartnerSignUp: React.FC<Props> = ({ navigation, route }) => {
     return result.value;
   };
 
+  const isAllValid = useMemo(() => {
+    return (
+      validateRestaurantName(name).value &&
+      validateAddress(addressOne).value &&
+      // validateAddress(addressTwo).value &&
+      validateCity(city).value &&
+      validateInput(district, 'text').value &&
+      validatePinCode(pinCode).value &&
+      validateInput(email, 'email').value &&
+      validateContactNumber(contact).value &&
+      validateInput(password, 'password').value &&
+      (confirmPassword && confirmPassword === password) &&
+      isChecked
+    );
+  }, [name, addressOne, city, district, pinCode, email, contact, password, confirmPassword, isChecked]);
+
+  const isStep2Valid = useMemo(() => {
+    let valid = true;
+    if (hasGST === true) {
+      valid = valid && validateBusinessLicense(businessLicense);
+    }
+    if (hasFssaiLicense === true) {
+      // valid = valid && validateFssaiLicenseNumber(fssaiLicenseNumber);
+    }
+    if (hasGST || hasFssaiLicense) {
+      valid = valid && validatePanNumber(panNumber);
+    }
+    valid = valid && validateBankName(bankName);
+    valid = valid && validateIfscCode(ifscCode);
+    // valid = valid && validateAccountNo(accountNo);
+    // valid = valid && validateAccountHolder(accountHolder);
+    return valid;
+  }, [hasGST, businessLicense, hasFssaiLicense, fssaiLicenseNumber, panNumber, bankName, ifscCode, accountNo, accountHolder]);
+
   const handleNext = () => {
-    setCurrentStep(2);
-    return;
-
-    const isNameValid = validateName(name);
-    const isAddressOneValid = validateAddressOne(addressOne);
-    const isAddressTwoValid = validateAddressTwo(addressTwo);
-    const isCityValid = validateCityInput(city);
-    const isDistrictValid = validateDistrict(district);
-    const isPinCodeValid = validatePinCodeInput(pinCode);
-    const isEmailValid = validateEmail(email);
-    const isContactValid = validateContact(contact);
-    const isPasswordValid = validatePassword(password);
-    const isConfirmPasswordValid = validateConfirmPassword(confirmPassword);
-
-    if (
-      !isNameValid ||
-      !isAddressOneValid ||
-      !isAddressTwoValid ||
-      !isCityValid ||
-      !isDistrictValid ||
-      !isPinCodeValid ||
-      !isEmailValid ||
-      !isContactValid ||
-      !isPasswordValid ||
-      !isConfirmPasswordValid
-    ) {
-      // Alert.alert('Error', 'Please correct the errors in the form');
+    if (!isAllValid) {
       return;
     }
-    if (!isChecked) {
-      Alert.alert('Error', 'Please confirm that all information is correct');
-      return;
-    }
+
     // Save step 1 data to Redux
     dispatch(
       saveStep1Data({
@@ -269,29 +275,35 @@ const PartnerSignUp: React.FC<Props> = ({ navigation, route }) => {
     setCurrentStep(2);
   };
 
-  console.log(
-    'saveStep1Data: ',
-    name,
-    addressOne,
-    addressTwo,
-    city,
-    district,
-    pinCode,
-    email,
-    contact,
-    password,
-    confirmPassword,
-  );
+  // console.log(
+  //   'saveStep1Data: ',
+  //   name,
+  //   addressOne,
+  //   addressTwo,
+  //   city,
+  //   district,
+  //   pinCode,
+  //   email,
+  //   contact,
+  //   password,
+  //   confirmPassword,
+  // );
 
   //   ===
   const handleSignUp = () => {
-  
-
     const isBusinessLicenseValid = validateBusinessLicense(businessLicense);
     const isBankNameValid = validateBankName(bankName);
     const isIfscCodeValid = validateIfscCode(ifscCode);
-    const isAccountNoValid = validateAccountNo(accountNo);
-    const isAccountHolderValid = validateAccountHolder(accountHolder);
+    // const isAccountNoValid = validateAccountNo(accountNo);
+    // const isAccountHolderValid = validateAccountHolder(accountHolder);
+
+    if (hasGST === true) {
+      const isBusinessLicenseValidGST =
+        validateBusinessLicense(businessLicense);
+      if (!isBusinessLicenseValidGST) {
+        return;
+      }
+    }
 
     if (hasFssaiLicense === true) {
       const isFssaiLicenseNumberValid =
@@ -305,9 +317,9 @@ const PartnerSignUp: React.FC<Props> = ({ navigation, route }) => {
     if (
       !isBusinessLicenseValid ||
       !isBankNameValid ||
-      !isIfscCodeValid ||
-      !isAccountNoValid ||
-      !isAccountHolderValid
+      !isIfscCodeValid
+      // !isAccountNoValid ||
+      // !isAccountHolderValid
     ) {
       return;
     }
@@ -444,7 +456,7 @@ const PartnerSignUp: React.FC<Props> = ({ navigation, route }) => {
                   onFocus={() => setFocusedInput('addressTwo')}
                   onBlur={() => {
                     setFocusedInput(null);
-                    validateAddressTwo(addressTwo);
+                    // validateAddressTwo(addressTwo);
                   }}
                   autoCapitalize="words"
                 />
@@ -594,6 +606,8 @@ const PartnerSignUp: React.FC<Props> = ({ navigation, route }) => {
                 {confirmPasswordError ? (
                   <Text style={styles.errorText}>{confirmPasswordError}</Text>
                 ) : null}
+
+                {/*  */}
                 <TouchableOpacity
                   style={styles.checkboxContainer}
                   onPress={() => setIsChecked(!isChecked)}
@@ -612,42 +626,85 @@ const PartnerSignUp: React.FC<Props> = ({ navigation, route }) => {
                     </Text>
                   </View>
                 </TouchableOpacity>
+                <Text style={styles.errorText}>{confirmPasswordError}</Text>
+
+
+                {/*  */}
                 <View style={styles.buttonContainer}>
                   <TouchableOpacity style={styles.button}>
                     <Text style={styles.buttonText}>Edit</Text>
                   </TouchableOpacity>
-                  <TouchableOpacity style={styles.button} onPress={handleNext}>
+                  <TouchableOpacity
+                    style={[styles.button, !isAllValid && styles.buttonDisabled]}
+                    onPress={handleNext}
+                    disabled={!isAllValid}
+                  >
                     <Text style={styles.buttonText}>Next</Text>
                   </TouchableOpacity>
                 </View>
               </>
             ) : (
               <>
-                <Label text="GST No." />
-                {/* yes/no  */}
-                <TextInput
-                  style={[
-                    styles.input,
-                    focusedInput === 'businessLicense' && styles.inputFocused,
-                  ]}
-                  placeholder="GST Number"
-                  placeholderTextColor="#999"
-                  value={businessLicense}
-                  onChangeText={setBusinessLicense}
-                  onFocus={() => setFocusedInput('businessLicense')}
-                  onBlur={() => {
-                    setFocusedInput(null);
-                    validateBusinessLicense(businessLicense);
-                  }}
-                  autoCapitalize="none"
-                />
-                {businessLicenseError ? (
-                  <Text style={styles.errorText}>{businessLicenseError}</Text>
-                ) : null}
-
+                <View style={styles.fssaiContainer}>
+                  <Label text="GST" required={true} />
+                  <View style={styles.fssaiButtons}>
+                    <TouchableOpacity
+                      style={[
+                        styles.fssaiButton,
+                        hasGST === true && styles.fssaiButtonSelected,
+                      ]}
+                      onPress={() => setHasGST(true)}
+                    >
+                      <Text style={[styles.fssaiButtonText,hasGST === true && styles.fssaiButtonTextSelected]}> Yes </Text>
+                    </TouchableOpacity>
+                    <TouchableOpacity
+                      style={[
+                        styles.fssaiButton,
+                        hasGST === false && styles.fssaiButtonSelected,
+                      ]}
+                      onPress={() => setHasGST(false)}
+                    >
+                      <Text
+                        style={[
+                          styles.fssaiButtonText,
+                          hasGST === false && styles.fssaiButtonTextSelected,
+                        ]}
+                      >
+                        No
+                      </Text>
+                    </TouchableOpacity>
+                  </View>
+                  {hasGST === true && (
+                    <>
+                      <Label text="GST Number" />
+                      <TextInput
+                        style={[
+                          styles.input,
+                          focusedInput === 'businessLicense' &&
+                            styles.inputFocused,
+                        ]}
+                        placeholder="GST Number"
+                        placeholderTextColor="#999"
+                        value={businessLicense}
+                        onChangeText={setBusinessLicense}
+                        onFocus={() => setFocusedInput('businessLicense')}
+                        onBlur={() => {
+                          setFocusedInput(null);
+                          // validateBusinessLicense(businessLicense);
+                        }}
+                        autoCapitalize="none"
+                      />
+                      {businessLicenseError ? (
+                        <Text style={styles.errorText}>
+                          {businessLicenseError}
+                        </Text>
+                      ) : null}
+                    </>
+                  )}
+                </View>
 
                 <View style={styles.fssaiContainer}>
-                  <Text style={styles.label}>FSSAI License</Text>
+                  <Label text="FSSAI License" required={false} />
                   <View style={styles.fssaiButtons}>
                     <TouchableOpacity
                       style={[
@@ -656,7 +713,8 @@ const PartnerSignUp: React.FC<Props> = ({ navigation, route }) => {
                       ]}
                       onPress={() => setHasFssaiLicense(true)}
                     >
-                      <Text style={styles.fssaiButtonText}>Yes</Text>
+                    <Text style={[styles.fssaiButtonText,hasFssaiLicense === true && styles.fssaiButtonTextSelected]}> Yes </Text>
+
                     </TouchableOpacity>
                     <TouchableOpacity
                       style={[
@@ -665,7 +723,15 @@ const PartnerSignUp: React.FC<Props> = ({ navigation, route }) => {
                       ]}
                       onPress={() => setHasFssaiLicense(false)}
                     >
-                      <Text style={styles.fssaiButtonText}>No</Text>
+                   
+                       <Text
+                        style={[
+                          styles.fssaiButtonText,
+                          hasFssaiLicense === false && styles.fssaiButtonTextSelected,
+                        ]}
+                      >
+                        No
+                      </Text>
                     </TouchableOpacity>
                   </View>
                   {hasFssaiLicense === true && (
@@ -684,7 +750,7 @@ const PartnerSignUp: React.FC<Props> = ({ navigation, route }) => {
                         onFocus={() => setFocusedInput('fssaiLicenseNumber')}
                         onBlur={() => {
                           setFocusedInput(null);
-                          validateFssaiLicenseNumber(fssaiLicenseNumber);
+                          // validateFssaiLicenseNumber(fssaiLicenseNumber);
                         }}
                         autoCapitalize="none"
                       />
@@ -695,37 +761,44 @@ const PartnerSignUp: React.FC<Props> = ({ navigation, route }) => {
                       ) : null}
                     </>
                   )}
-                  {hasFssaiLicense === false && (
-                    <TouchableOpacity style={styles.link}>
-                      <Text style={styles.linkText}>
-                        Click here Terms & Conditions
-                      </Text>
-                    </TouchableOpacity>
-                  )}
                 </View>
-                <Label text="PAN Number" />
-                <TextInput
-                  style={[
-                    styles.input,
-                    focusedInput === 'panNumber' && styles.inputFocused,
-                  ]}
-                  placeholder="PAN Number"
-                  placeholderTextColor="#999"
-                  value={panNumber}
-                  onChangeText={setPanNumber}
-                  onFocus={() => setFocusedInput('panNumber')}
-                  onBlur={() => {
-                    setFocusedInput(null);
-                    validatePanNumber(panNumber);
-                  }}
-                  autoCapitalize="characters"
-                  maxLength={10}
-                />
-                {panNumberError ? (
-                  <Text style={styles.errorText}>{panNumberError}</Text>
-                ) : null}
 
-                
+                {/* link */}
+                {/* link */}
+                {hasGST !== hasFssaiLicense && (
+                  <TouchableOpacity style={styles.link}>
+                    <Text style={styles.linkText}>
+                      Click here Terms & Conditions
+                    </Text>
+                  </TouchableOpacity>
+                )}
+
+                {(hasGST || hasFssaiLicense) && (
+                  <>
+                    <Label text="PAN Number" required={true} />
+                    <TextInput
+                      style={[
+                        styles.input,
+                        focusedInput === 'panNumber' && styles.inputFocused,
+                      ]}
+                      placeholder="PAN Number"
+                      placeholderTextColor="#999"
+                      value={panNumber}
+                      onChangeText={setPanNumber}
+                      onFocus={() => setFocusedInput('panNumber')}
+                      onBlur={() => {
+                        setFocusedInput(null);
+                        validatePanNumber(panNumber);
+                      }}
+                      autoCapitalize="characters"
+                      maxLength={10}
+                    />
+
+                    {panNumberError ? (
+                      <Text style={styles.errorText}>{panNumberError}</Text>
+                    ) : null}
+                  </>
+                )}
 
                 {/* banking info */}
                 <Label text="Bank Name" />
@@ -747,6 +820,8 @@ const PartnerSignUp: React.FC<Props> = ({ navigation, route }) => {
                   <Text style={styles.errorText}>{bankNameError}</Text>
                 ) : null}
 
+                {/*  */}
+
                 <Label text="IFSC Code" />
                 <TextInput
                   style={[
@@ -767,6 +842,8 @@ const PartnerSignUp: React.FC<Props> = ({ navigation, route }) => {
                 {ifscCodeError ? (
                   <Text style={styles.errorText}>{ifscCodeError}</Text>
                 ) : null}
+
+                {/*  */}
                 <Label text="Account no." />
                 <TextInput
                   style={[
@@ -780,13 +857,15 @@ const PartnerSignUp: React.FC<Props> = ({ navigation, route }) => {
                   onFocus={() => setFocusedInput('accountNo')}
                   onBlur={() => {
                     setFocusedInput(null);
-                    validateAccountNo(accountNo);
+                    // validateAccountNo(accountNo);
                   }}
                   keyboardType="numeric"
                 />
                 {accountNoError ? (
                   <Text style={styles.errorText}>{accountNoError}</Text>
                 ) : null}
+
+                {/*  */}
                 <Label text="Account Holder" />
                 <TextInput
                   style={[
@@ -800,7 +879,7 @@ const PartnerSignUp: React.FC<Props> = ({ navigation, route }) => {
                   onFocus={() => setFocusedInput('accountHolder')}
                   onBlur={() => {
                     setFocusedInput(null);
-                    validateAccountHolder(accountHolder);
+                    // validateAccountHolder(accountHolder);
                   }}
                   autoCapitalize="words"
                 />
@@ -817,8 +896,9 @@ const PartnerSignUp: React.FC<Props> = ({ navigation, route }) => {
                     <Text style={styles.buttonText}>Prev</Text>
                   </TouchableOpacity>
                   <TouchableOpacity
-                    style={styles.button}
+                    style={[styles.button, !isStep2Valid && styles.buttonDisabled]}
                     onPress={handleSignUp}
+                    disabled={!isStep2Valid}
                   >
                     <Text style={styles.buttonText}>Save</Text>
                   </TouchableOpacity>

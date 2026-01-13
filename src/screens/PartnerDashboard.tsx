@@ -6,7 +6,6 @@ import {
   TouchableOpacity,
   Image,
   StatusBar,
-  Switch,
 } from 'react-native';
 import { styles } from '../styles/screens/PartnerDashboardStyles';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -14,6 +13,7 @@ import colors from '../theme/colors';
 import fonts from '../theme/fonts';
 import { useAppSelector } from '../store/hooks';
 import Icon from 'react-native-vector-icons/MaterialIcons';
+import CustomSwitch from '../components/ui/CustomSwitch';
 
 const PartnerDashBoard: React.FC = () => {
   const [isMenuModalVisible, setIsMenuModalVisible] = useState(false);
@@ -23,7 +23,7 @@ const PartnerDashBoard: React.FC = () => {
   // setIsActive(!isActive)
 
   const partnerData = useAppSelector(state => state.partner);
-  console.log('partnerData: ', partnerData);
+  // console.log('partnerData: ', partnerData);
 
   const {
     name,
@@ -82,7 +82,7 @@ const PartnerDashBoard: React.FC = () => {
           <View style={{ flexDirection: 'row', alignItems: 'center' }}>
             <Icon name="location-on" size={16} color="#FFFFFF" />
             <Text style={styles.locationText}>
-              {city}, {district}
+              {addressOne}, {city}, {district}
             </Text>
           </View>
         </View>
@@ -111,9 +111,12 @@ const PartnerDashBoard: React.FC = () => {
               </Text>
             </View>
             <View style={styles.statusSwitchContainer}>
-              <Switch
+              <CustomSwitch
                 value={isAcceptingOrders}
                 onValueChange={setIsAcceptingOrders}
+                trackColor={{ false: colors.danger, true: colors.success, }}
+                thumbColor={colors.textInverse}
+                style={{ transform: [{ scaleX: 1.5 }, { scaleY: 1.5 }] }}
               />
             </View>
           </View>
@@ -134,7 +137,7 @@ const PartnerDashBoard: React.FC = () => {
               <View style={styles.detailRow}>
                 <Text style={styles.detailLabel}>Location:</Text>
                 <Text style={styles.detailValue}>
-                  {city}, {district}
+                 {addressOne} {city} {district}
                 </Text>
               </View>
               <View style={styles.detailRow}>
@@ -149,11 +152,13 @@ const PartnerDashBoard: React.FC = () => {
                       styles.detailValue,
                       {
                         color: isActive ? colors.success : colors.danger,
-                        fontFamily: fonts.family.regular,
+                        fontFamily: fonts.family.regular, 
+                        backgroundColor: isActive ? colors.success:  colors.brandPrimarySoft,
+                        padding:4, paddingHorizontal:8, borderRadius:6
                       },
                     ]}
                   >
-                    {isActive ? 'Active Partner' : 'Inactive Partner'}
+                    {isActive ? 'Active Partner' : 'In Review'}
                   </Text>
                 </TouchableOpacity>
               </View>

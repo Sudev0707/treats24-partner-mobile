@@ -24,7 +24,7 @@ const TabNavigator = () => {
           component={Screens.OrdersScreen}
         options={{
           tabBarIcon: ({ color, size }) => (
-            <Icon name="menu" color={color} size={size} />
+            <Icon name="clipboard-outline" color={color} size={size} />
           ),
         }}
       />
