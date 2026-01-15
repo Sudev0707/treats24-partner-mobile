@@ -5,12 +5,15 @@ import AuthRoutes from './Authroutes';
 import AppRoutes from './Approutes';
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
-
+const token = true;
 const RootNavigator = () => {
   return (
     <Stack.Navigator screenOptions={{ headerShown: false }}>
-      <Stack.Screen name="Auth" component={AuthRoutes} />
-      <Stack.Screen name="App" component={AppRoutes} />
+      {!token ? (
+        <Stack.Screen name="Auth" component={AuthRoutes} />
+      ) : (
+        <Stack.Screen name="App" component={AppRoutes} />
+      )}
     </Stack.Navigator>
   );
 };

@@ -36,6 +36,16 @@ const colors = {
 
   // 
   skeleton: '#e0e0e0',
+  // 
+  orange:"",
+
+  /* Card Colors */
+  cardTodayOrdersBorder: '#ffb371',
+  cardTodayOrdersBg: '#fff0e3',
+  cardTodayEarningsBorder: '#30ce1b',
+  cardTodayEarningsBg: '#edffebf8',
+  cardPendingBorder: '#ffa9a6',
+  cardPendingBg: '#ffeceb',
 };
 
 export default colors;

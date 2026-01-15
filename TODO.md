@@ -1,0 +1,1 @@
+- [x] Update menuX calculation in KebabMenu.tsx to align menu from the right side of the trigger element

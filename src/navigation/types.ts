@@ -6,7 +6,7 @@ export type AuthStackParamList = {
   BankSelection: undefined;
 };
 
-type PartnerDashBoardParams = {
+type PartnerDashboardParams = {
   name: string;
   addressOne: string;
   addressTwo: string;
@@ -33,7 +33,7 @@ export type AppTabParamList = {
 };
 
 export type AppStackParamList = {
-  Dashboard: PartnerDashBoardParams;
+  Dashboard: PartnerDashboardParams;
   TabNavigator: NavigatorScreenParams<AppTabParamList>;
 };
 

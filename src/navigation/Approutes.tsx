@@ -9,7 +9,7 @@ const AppRoutes = () => {
   return (
     <Stack.Navigator screenOptions={{ headerShown: false }} initialRouteName="TabNavigator">
 
-      <Stack.Screen name="Dashboard" component={Screens.PartnerDashBoard} />
+      <Stack.Screen name="Dashboard" component={Screens.PartnerDashboard} />
        <Stack.Screen name="TabNavigator" component={Screens.TabNavigator} />
     </Stack.Navigator>
   );

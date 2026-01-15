@@ -229,7 +229,7 @@ const PartnerSignUp: React.FC<Props> = ({ navigation, route }) => {
       validateInput(email, 'email').value &&
       validateContactNumber(contact).value &&
       validateInput(password, 'password').value &&
-      (confirmPassword && confirmPassword === password) &&
+      validateConfirmPassword(confirmPassword) &&
       isChecked
     );
   }, [name, addressOne, city, district, pinCode, email, contact, password, confirmPassword, isChecked]);
@@ -370,7 +370,7 @@ const PartnerSignUp: React.FC<Props> = ({ navigation, route }) => {
     const rootNavigation = navigation.getParent();
     if (rootNavigation) {
       rootNavigation.navigate('App', {
-        screen: 'PartnerDashBoard',
+        screen: 'PartnerDashboard',
       });
     }
   };
@@ -765,7 +765,7 @@ const PartnerSignUp: React.FC<Props> = ({ navigation, route }) => {
 
                 {/* link */}
                 {/* link */}
-                {hasGST !== hasFssaiLicense && (
+                {!(hasGST && hasFssaiLicense) && (
                   <TouchableOpacity style={styles.link}>
                     <Text style={styles.linkText}>
                       Click here Terms & Conditions
@@ -916,3 +916,4 @@ const PartnerSignUp: React.FC<Props> = ({ navigation, route }) => {
 };
 
 export default PartnerSignUp;
+

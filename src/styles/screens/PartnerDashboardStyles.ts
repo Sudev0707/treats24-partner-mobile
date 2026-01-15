@@ -105,7 +105,7 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.brandPrimary,
     // borderRadius: 12,
     paddingHorizontal: 20,
-    marginBottom: 20,
+    // marginBottom: 20,
     paddingVertical: 20,
 
     // elevation: 2,
@@ -159,5 +159,84 @@ export const styles = StyleSheet.create({
     fontSize: fonts.size.sm,
     fontFamily: fonts.family.medium,
     marginLeft: 10,
+  },
+  statsContainer: {
+    borderWidth: 0.9,
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    paddingHorizontal: 20,
+    flexWrap: 'wrap',
+    position:'relative',
+    top:-9
+  },
+  statsCard: {
+    borderWidth: 0.9,
+    width: '48%',
+    padding: 10,
+    borderRadius: 15,
+    justifyContent: 'center',
+  },
+  cardsContainer: {
+    // borderWidth: 0.9,
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    paddingHorizontal: 20,
+    flexWrap: 'wrap',
+    position:'relative',
+    top:-7
+  },
+  cardBase: {
+    borderWidth: 0.9,
+    width: '49%',
+    padding: 10,
+    borderRadius: 15,
+    justifyContent: 'center',
+    marginBottom:9,
+    // elevation:1
+  },
+  todayOrdersCard: {
+    borderColor: colors.cardTodayOrdersBorder,
+    backgroundColor: colors.cardTodayOrdersBg,
+  },
+  todayEarningsCard: {
+    borderColor: colors.cardTodayEarningsBorder,
+    backgroundColor: colors.cardTodayEarningsBg,
+  },
+  thisWeekCard: {
+    borderColor: colors.borderLight,
+    backgroundColor: colors.background,
+  },
+  pendingCard: {
+    borderColor: colors.cardPendingBorder,
+    backgroundColor: colors.cardPendingBg,
+  },
+  cardContent: {
+    alignItems: 'center',
+  },
+  cardTitle: {
+    fontSize: 16,
+    fontFamily: fonts.family.medium,
+    color: colors.darkBlack,
+  },
+  cardNumber: {
+    fontSize: fonts.size.lg,
+    fontFamily: fonts.family.bold,
+    color: colors.darkBlack,
+  },
+  recentOrdersHeader: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginBottom: 10,
+  },
+  recentOrdersTitle: {
+    fontSize: fonts.size.md,
+    fontFamily: fonts.family.medium,
+    color: colors.darkBlack,
+  },
+  viewAllText: {
+    fontSize: fonts.size.md,
+    fontFamily: fonts.family.regular,
+    color: colors.brandPrimary,
   },
 });

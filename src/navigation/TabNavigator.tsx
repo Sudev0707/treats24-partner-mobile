@@ -12,7 +12,7 @@ const TabNavigator = () => {
     <Tab.Navigator screenOptions={{ headerShown: false, ...tabNavigatorOptions }} >
       <Tab.Screen
         name="Home"
-        component={Screens.PartnerDashBoard}
+        component={Screens.PartnerDashboard}
         options={{
           tabBarIcon: ({ color, size }) => (
             <Icon name="home" color={color} size={size} />

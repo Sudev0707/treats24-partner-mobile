@@ -14,8 +14,12 @@ import fonts from '../theme/fonts';
 import { useAppSelector } from '../store/hooks';
 import Icon from 'react-native-vector-icons/MaterialIcons';
 import CustomSwitch from '../components/ui/CustomSwitch';
+import NewOrderCard from '../components/ui/NewOrderCard';
+import OrderCard from '../components/ui/OrderCard';
+import SectionHeader from '../components/common/SectionHeader';
+import dummyOrders from '../data/dummyOrders';
 
-const PartnerDashBoard: React.FC = () => {
+const PartnerDashboard: React.FC = () => {
   const [isMenuModalVisible, setIsMenuModalVisible] = useState(false);
   const [notificationCount, setNotificationCount] = useState(5);
   const [isActive, setIsActive] = useState(false);
@@ -73,11 +77,15 @@ const PartnerDashBoard: React.FC = () => {
       />
       <View style={styles.header}>
         <View style={styles.headerLeft}>
-          <View style={{flexDirection:'row'}} >
+          <View style={{ flexDirection: 'row' }}>
             <Text style={styles.restaurantName}>{name}</Text>
-            <Text style={isAcceptingOrders ? styles.openRestro: styles.closeRestro} > {isAcceptingOrders ? 'OPEN' : 'CLOSE'}</Text>
+            <Text
+              style={isAcceptingOrders ? styles.openRestro : styles.closeRestro}
+            >
+              {' '}
+              {isAcceptingOrders ? 'OPEN' : 'CLOSE'}
+            </Text>
           </View>
-
 
           <View style={{ flexDirection: 'row', alignItems: 'center' }}>
             <Icon name="location-on" size={16} color="#FFFFFF" />
@@ -114,7 +122,7 @@ const PartnerDashBoard: React.FC = () => {
               <CustomSwitch
                 value={isAcceptingOrders}
                 onValueChange={setIsAcceptingOrders}
-                trackColor={{ false: colors.danger, true: colors.success, }}
+                trackColor={{ false: colors.danger, true: colors.success }}
                 thumbColor={colors.textInverse}
                 style={{ transform: [{ scaleX: 1.5 }, { scaleY: 1.5 }] }}
               />
@@ -122,10 +130,57 @@ const PartnerDashBoard: React.FC = () => {
           </View>
         </View>
 
+        <View style={styles.cardsContainer}>
+          <View style={[styles.cardBase, styles.todayOrdersCard]}>
+            <View></View>
+            <View style={styles.cardContent}>
+              <Text style={styles.cardTitle}>Today's Orders</Text>
+              <Text style={styles.cardNumber}>4</Text>
+            </View>
+          </View>
+
+          <View style={[styles.cardBase, styles.todayEarningsCard]}>
+            <View></View>
+            <View style={styles.cardContent}>
+              <Text style={styles.cardTitle}>Today's Earnings</Text>
+              <Text style={styles.cardNumber}>₹ 4,500</Text>
+            </View>
+          </View>
+          <View style={[styles.cardBase, styles.thisWeekCard]}>
+            <View></View>
+            <View style={styles.cardContent}>
+              <Text style={styles.cardTitle}>This Week</Text>
+              <Text style={styles.cardNumber}>₹ 24,500</Text>
+            </View>
+          </View>
+          <View style={[styles.cardBase, styles.pendingCard]}>
+            <View></View>
+            <View style={styles.cardContent}>
+              <Text style={styles.cardTitle}>Pending</Text>
+              <Text style={styles.cardNumber}>4</Text>
+              <Text style={styles.cardTitle}>orders in progress</Text>
+            </View>
+          </View>
+        </View>
+
         {/*  */}
         <View style={styles.innerContainer}>
-          {/* <Text style={styles.title}>Partner Dashboard</Text> */}
-          {/* <Text style={styles.subtitle}>Welcome back, {name}!</Text> */}
+          <NewOrderCard onPress={() => {}} text=" ⚪ 1 New Order" icon=">" />
+
+          <SectionHeader title="Recent Orders" onViewAll={() => {}} />
+
+          {dummyOrders.map(item => (
+            <OrderCard
+              key={item.orderId}
+              orderId={item.orderId}
+              status={item.status}
+              customerName={item.customerName}
+              details={item.details}
+              total={item.total}
+              time={item.time}
+              onPress={() => {}}
+            />
+          ))}
 
           <View style={styles.detailSection}>
             <View style={styles.innerDetailSection}>
@@ -137,7 +192,7 @@ const PartnerDashBoard: React.FC = () => {
               <View style={styles.detailRow}>
                 <Text style={styles.detailLabel}>Location:</Text>
                 <Text style={styles.detailValue}>
-                 {addressOne} {city} {district}
+                  {addressOne} {city} {district}
                 </Text>
               </View>
               <View style={styles.detailRow}>
@@ -152,9 +207,13 @@ const PartnerDashBoard: React.FC = () => {
                       styles.detailValue,
                       {
                         color: isActive ? colors.success : colors.danger,
-                        fontFamily: fonts.family.regular, 
-                        backgroundColor: isActive ? colors.success:  colors.brandPrimarySoft,
-                        padding:4, paddingHorizontal:8, borderRadius:6
+                        fontFamily: fonts.family.regular,
+                        backgroundColor: isActive
+                          ? colors.success
+                          : colors.brandPrimarySoft,
+                        padding: 4,
+                        paddingHorizontal: 8,
+                        borderRadius: 6,
                       },
                     ]}
                   >
@@ -170,85 +229,7 @@ const PartnerDashBoard: React.FC = () => {
                 details and will activate it soon.
               </Text>
             )}
-
-            {/* <View style={styles.buttonContainer}>
-                <TouchableOpacity
-                  style={[styles.button, { flex: 1, marginHorizontal: 5 }]}
-                  onPress={handleEditProfile}
-                >
-                  <Text style={styles.buttonText}>Edit Profile</Text>
-                </TouchableOpacity>
-                <TouchableOpacity
-                  style={[
-                    styles.button,
-                    {
-                      flex: 1,
-                      marginHorizontal: 5,
-                      backgroundColor: '#1E293B',
-                    },
-                  ]}
-                  onPress={handleViewMenu}
-                >
-                  <Text style={styles.buttonText}>View Menu</Text>
-                </TouchableOpacity>
-              </View> */}
           </View>
-
-          {/* <View style={styles.detailSection}>
-            <Text style={styles.sectionTitle}>Restaurant Information</Text>
-            <View style={styles.detailRow}>
-              <Text style={styles.detailLabel}>Restaurant Name:</Text>
-              <Text style={styles.detailValue}>{name}</Text>
-            </View>
-            <View style={styles.detailRow}>
-              <Text style={styles.detailLabel}>Address:</Text>
-              <Text style={styles.detailValue}>
-                {addressOne}{addressTwo ? `, ${addressTwo}` : ''}, {city}, {district} - {pinCode}
-              </Text>
-            </View>
-            <View style={styles.detailRow}>
-              <Text style={styles.detailLabel}>Email:</Text>
-              <Text style={styles.detailValue}>{email}</Text>
-            </View>
-            <View style={styles.detailRow}>
-              <Text style={styles.detailLabel}>Contact:</Text>
-              <Text style={styles.detailValue}>{contact}</Text>
-            </View>
-          </View> */}
-
-          {/* <View style={styles.detailSection}>
-            <Text style={styles.sectionTitle}>Business Details</Text>
-            <View style={styles.detailRow}>
-              <Text style={styles.detailLabel}>GST Number:</Text>
-              <Text style={styles.detailValue}>{businessLicense}</Text>
-            </View>
-            <View style={styles.detailRow}>
-              <Text style={styles.detailLabel}>FSSAI License:</Text>
-              <Text style={styles.detailValue}>
-                {hasFssaiLicense ? `Yes - ${fssaiLicenseNumber}` : 'No'}
-              </Text>
-            </View>
-          </View> */}
-
-          {/* <View style={styles.detailSection}>
-            <Text style={styles.sectionTitle}>Banking Information</Text>
-            <View style={styles.detailRow}>
-              <Text style={styles.detailLabel}>Bank Name:</Text>
-              <Text style={styles.detailValue}>{bankName}</Text>
-            </View>
-            <View style={styles.detailRow}>
-              <Text style={styles.detailLabel}>IFSC Code:</Text>
-              <Text style={styles.detailValue}>{ifscCode}</Text>
-            </View>
-            <View style={styles.detailRow}>
-              <Text style={styles.detailLabel}>Account Number:</Text>
-              <Text style={styles.detailValue}>{accountNo}</Text>
-            </View>
-            <View style={styles.detailRow}>
-              <Text style={styles.detailLabel}>Account Holder:</Text>
-              <Text style={styles.detailValue}>{accountHolder}</Text>
-            </View>
-          </View> */}
         </View>
       </ScrollView>
 
@@ -267,4 +248,4 @@ const PartnerDashBoard: React.FC = () => {
   );
 };
 
-export default PartnerDashBoard;
+export default PartnerDashboard;
