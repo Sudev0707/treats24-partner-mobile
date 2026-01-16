@@ -12,6 +12,7 @@ import { useNavigation } from '@react-navigation/native';
 import Header from '../components/common/Header';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import colors from '../theme/colors';
+import OrderCategoriesChip from '../components/ui/OrderCategoriesChip';
 
 const OrdersScreen: React.FC = () => {
   const navigation = useNavigation();
@@ -45,8 +46,13 @@ const OrdersScreen: React.FC = () => {
           centerContent={<Text style={styles.headerTitle}>Orders</Text>}
         />
 
-        {/* order categories chip */}
-        {/* all, new, accepted, preparing, ready */}
+        <OrderCategoriesChip
+          categories={['all', 'new', 'accepted', 'preparing', 'ready']}
+          onCategorySelect={(category: string) => {
+            // Handle category selection logic here
+            console.log('Selected category:', category);
+          }}
+        />
 
       </SafeAreaView>
     </View>

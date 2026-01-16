@@ -5,11 +5,12 @@ interface HeaderProps {
   leftContent?: React.ReactNode;
   rightContent?: React.ReactNode;
   centerContent?: React.ReactNode;
+  backgroundColor?: string;
 }
 
-const Header: React.FC<HeaderProps> = ({ leftContent, rightContent, centerContent }) => {
+const Header: React.FC<HeaderProps> = ({ leftContent, rightContent, centerContent, backgroundColor }) => {
   return (
-    <View style={styles.header}>
+    <View style={[styles.header, backgroundColor && { backgroundColor }]}>
       <View style={styles.leftContainer}>
         {leftContent}
       </View>
@@ -31,7 +32,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 16,
     paddingVertical: 12,
     backgroundColor: '#fff',
-    borderBottomWidth: 1,
+    // borderBottomWidth: 1,
     borderBottomColor: '#eee',
   },
   leftContainer: {

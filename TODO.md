@@ -1,1 +1,1 @@
-- [x] Update menuX calculation in KebabMenu.tsx to align menu from the right side of the trigger element
+- [x] Edit src/screens/ProfileScreen.tsx to add semi-transparent black overlay background to styles.overlay with backgroundColor: 'rgba(0,0,0,0.5)'

@@ -13,6 +13,7 @@ const fonts = {
     lg: 17,   // titles
     xl: 20,   // section headers
     '2xl': 24, // main headers
+    xxl: 34,
   },
 };
 
