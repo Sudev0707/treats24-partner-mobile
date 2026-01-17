@@ -27,6 +27,22 @@ const dummyOrders: Order[] = [
     total: '₹860',
     time: '04:05 PM',
   },
+  {
+    orderId: 'ORD-2026-004',
+    status: 'Delivered',
+    customerName: 'Priya Singh',
+    details: '4 items • COD',
+    total: '₹650',
+    time: '04:20 PM',
+  },
+  {
+    orderId: 'ORD-2026-005',
+    status: 'New Order',
+    customerName: 'Vikram Kumar',
+    details: '1 item • ONLINE',
+    total: '₹150',
+    time: '04:35 PM',
+  },
 ];
 
 export default dummyOrders;

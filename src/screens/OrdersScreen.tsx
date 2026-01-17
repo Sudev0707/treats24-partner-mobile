@@ -13,12 +13,18 @@ import { useNavigation } from '@react-navigation/native';
 import Header from '../components/common/Header';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import colors from '../theme/colors';
-import OrderCategoriesChip from '../components/ui/OrderCategoriesChip';
+import OrderCategoriesChip, {
+  CategoryItem,
+} from '../components/ui/OrderCategoriesChip';
 import dummyOrders from '../data/dummyOrders';
 import fonts from '../theme/fonts';
+import { Order } from '../types/order';
 
 const OrdersScreen: React.FC = () => {
   const navigation = useNavigation();
+
+  const [orders, setOrders] = useState<Order[]>(dummyOrders);
+  const [selectedCategory, setSelectedCategory] = useState<string>('all');
 
   type OrderStatus =
     | 'Pending'
@@ -66,6 +72,51 @@ const OrdersScreen: React.FC = () => {
 
   const getStatusStyle = (status: OrderStatus) => STATUS_STYLES[status];
 
+  const categoryItems: CategoryItem[] = [
+    { label: 'all', count: orders.length },
+    {
+      label: 'new',
+      count: orders.filter(order => order.status === 'New Order').length,
+    },
+    {
+      label: 'accepted',
+      count: orders.filter(order => order.status === 'Preparing').length,
+    },
+    {
+      label: 'preparing',
+      count: orders.filter(order => order.status === 'Preparing').length,
+    },
+    {
+      label: 'ready',
+      count: orders.filter(order => order.status === 'Ready').length,
+    },
+  ];
+
+  const filteredOrders =
+    selectedCategory === 'all'
+      ? orders
+      : selectedCategory === 'new'
+      ? orders.filter(order => order.status === 'New Order')
+      : selectedCategory === 'accepted'
+      ? orders.filter(order => order.status === 'Preparing')
+      : selectedCategory === 'preparing'
+      ? orders.filter(order => order.status === 'Preparing')
+      : selectedCategory === 'ready'
+      ? orders.filter(order => order.status === 'Ready')
+      : orders;
+
+  const handleCategorySelect = (category: string) => {
+    setSelectedCategory(category);
+  };
+
+  const updateOrderStatus = (orderId: string, newStatus: OrderStatus) => {
+    setOrders(prevOrders =>
+      prevOrders.map(order =>
+        order.orderId === orderId ? { ...order, status: newStatus } : order,
+      ),
+    );
+  };
+
   return (
     <View style={styles.root}>
       <StatusBar
@@ -74,7 +125,6 @@ const OrdersScreen: React.FC = () => {
         translucent={false}
       />
 
-      {/* 🔥 Android StatusBar Spacer */}
       {Platform.OS === 'android' && <View style={styles.statusBarSpacer} />}
 
       <SafeAreaView
@@ -94,14 +144,12 @@ const OrdersScreen: React.FC = () => {
         />
 
         <OrderCategoriesChip
-          categories={['all', 'new', 'accepted', 'preparing', 'ready']}
-          onCategorySelect={(category: string) => {
-            // Handle category selection logic here
-            console.log('Selected category:', category);
-          }}
+          categoryItems={categoryItems}
+          onCategorySelect={handleCategorySelect}
+          selectedCategory={selectedCategory}
         />
         <ScrollView contentContainerStyle={styles.scrollContainer}>
-          {dummyOrders.map(item => (
+          {filteredOrders.map(item => (
             <View style={styles.orderContainer}>
               <View style={styles.orderCard}>
                 <View style={styles.leftSection}>
@@ -110,6 +158,7 @@ const OrdersScreen: React.FC = () => {
                     <Text style={[styles.status, getStatusStyle(item.status)]}>
                       {item.status}
                     </Text>
+                  
                   </View>
 
                   <Text style={styles.customerName}>{item.customerName}</Text>
@@ -123,24 +172,38 @@ const OrdersScreen: React.FC = () => {
               </View>
               {item.status === 'New Order' && (
                 <View style={styles.actionRow}>
-                  <TouchableOpacity style={styles.rejectBtn} onPress={() => ''}>
+                  <TouchableOpacity activeOpacity={0.7}
+                    style={styles.rejectBtn}
+                    onPress={() => updateOrderStatus(item.orderId, 'Cancelled')}
+                  >
                     <Text style={styles.rejectText}>✕ Reject</Text>
                   </TouchableOpacity>
 
-                  <TouchableOpacity style={styles.acceptBtn} onPress={() => ''}>
+                  <TouchableOpacity activeOpacity={0.7}
+                    style={styles.acceptBtn}
+                    onPress={() => updateOrderStatus(item.orderId, 'Preparing')}
+                  >
                     <Text style={styles.acceptText}>✓ Accept Order</Text>
                   </TouchableOpacity>
                 </View>
               )}
 
               {item.status === 'Preparing' && (
-                <TouchableOpacity style={styles.orangeBtn} onPress={() => ''}>
+                <TouchableOpacity activeOpacity={0.7}
+                  style={styles.markBtn}
+                  onPress={() => updateOrderStatus(item.orderId, 'Ready')}
+                >
                   <Text style={styles.orangeText}>✓ Mark Ready</Text>
                 </TouchableOpacity>
               )}
 
               {item.status === 'Ready' && (
-                <TouchableOpacity style={styles.orangeBtn} onPress={() => ''}>
+                <TouchableOpacity activeOpacity={0.7}
+                  style={styles.markBtn}
+                  onPress={() =>
+                    updateOrderStatus(item.orderId, 'Out for Delivery')
+                  }
+                >
                   <Text style={styles.orangeText}>✓ Waiting for Pickup</Text>
                 </TouchableOpacity>
               )}
@@ -253,9 +316,9 @@ const styles = StyleSheet.create({
 
   rejectBtn: {
     borderWidth: 1,
-    borderColor: '#FF4D4F',
+    borderColor: colors.danger,
     borderRadius: 10,
-    paddingVertical: 12,
+    paddingVertical: 10,
     paddingHorizontal: 16,
     width: '48%',
     alignItems: 'center',
@@ -263,33 +326,36 @@ const styles = StyleSheet.create({
 
   rejectText: {
     color: '#FF4D4F',
-    fontWeight: '600',
+    fontFamily: fonts.family.medium,
+    fontSize: fonts.size.sm,
   },
 
   acceptBtn: {
-    backgroundColor: '#22C55E',
+    backgroundColor: '#1ca14d',
     borderRadius: 10,
-    paddingVertical: 12,
+    paddingVertical: 10,
     width: '48%',
     alignItems: 'center',
   },
 
   acceptText: {
     color: '#fff',
-    fontWeight: '600',
+    fontFamily: fonts.family.medium,
+    fontSize: fonts.size.sm,
   },
 
-  orangeBtn: {
+  markBtn: {
     marginTop: 16,
-    backgroundColor: '#FF7A18',
+    backgroundColor: colors.brandPrimary,
     borderRadius: 10,
-    paddingVertical: 14,
+    paddingVertical: 10,
     alignItems: 'center',
   },
 
   orangeText: {
     color: '#fff',
-    fontWeight: '700',
+    fontFamily: fonts.family.medium,
+    fontSize: fonts.size.sm,
   },
 });
 

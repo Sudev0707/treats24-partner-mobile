@@ -1,6 +1,13 @@
 import React, { useState } from 'react';
-import { View, Text, StyleSheet, TouchableOpacity, ScrollView } from 'react-native';
+import {
+  View,
+  Text,
+  StyleSheet,
+  TouchableOpacity,
+  ScrollView,
+} from 'react-native';
 import colors from '../../theme/colors';
+import fonts from '../../theme/fonts';
 
 interface CategoryItem {
   label: string;
@@ -8,27 +15,29 @@ interface CategoryItem {
 }
 
 interface OrderCategoriesChipProps {
-  categories: string[];
+  categoryItems: CategoryItem[];
   onCategorySelect?: (category: string) => void;
+  selectedCategory: string;
 }
 
 const OrderCategoriesChip: React.FC<OrderCategoriesChipProps> = ({
-  categories,
+  categoryItems,
   onCategorySelect,
+  selectedCategory,
 }) => {
-  const categoryItems: CategoryItem[] = categories.map(label => ({ label, count: 0 }));
-  const [selectedCategory, setSelectedCategory] = useState<string>('all');
-
   const handleSelect = (category: string) => {
-    setSelectedCategory(category);
     onCategorySelect?.(category);
   };
 
   return (
     <View style={styles.container}>
-      <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.scrollContainer}>
-        {categoryItems.map((item) => (
-          <TouchableOpacity
+      <ScrollView
+        horizontal
+        showsHorizontalScrollIndicator={false}
+        contentContainerStyle={styles.scrollContainer}
+      >
+        {categoryItems.map(item => (
+          <TouchableOpacity activeOpacity={0.7}
             key={item.label}
             style={[
               styles.chip,
@@ -42,8 +51,12 @@ const OrderCategoriesChip: React.FC<OrderCategoriesChipProps> = ({
                 selectedCategory === item.label && styles.selectedChipText,
               ]}
             >
-              {item.label.charAt(0).toUpperCase() + item.label.slice(1)} ({item.count})
+              {item.label.charAt(0).toUpperCase() + item.label.slice(1)}
+             
             </Text>
+             <View style={styles.itemCountContainer}>
+                <Text style={styles.itemCount}>{item.count}</Text>
+              </View>
           </TouchableOpacity>
         ))}
       </ScrollView>
@@ -54,7 +67,7 @@ const OrderCategoriesChip: React.FC<OrderCategoriesChipProps> = ({
 const styles = StyleSheet.create({
   container: {
     paddingVertical: 10,
-    backgroundColor:colors.background
+    backgroundColor: colors.background,
   },
   scrollContainer: {
     paddingHorizontal: 16,
@@ -67,6 +80,7 @@ const styles = StyleSheet.create({
     marginRight: 8,
     borderWidth: 1,
     borderColor: colors.borderLight,
+    flexDirection:'row'
   },
   selectedChip: {
     backgroundColor: colors.brandPrimary,
@@ -75,11 +89,31 @@ const styles = StyleSheet.create({
   chipText: {
     fontSize: 14,
     color: colors.textSecondary,
-    fontWeight: '500',
+    fontFamily: fonts.family.medium,
+    flexDirection:'row'
   },
   selectedChipText: {
     color: '#fff',
   },
+  itemCountContainer: {
+    borderRadius: 50,
+    width: 22,
+    height:22,
+    paddingHorizontal: 5,
+    // borderWidth:0.7,
+     backgroundColor: colors.brandPrimarySoft,
+     marginLeft:5,
+     alignItems:'center',
+     justifyContent:'center'
+  },
+  itemCount: {
+    color: colors.brandPrimary,
+    fontFamily:fonts.family.medium,
+    fontSize:fonts.size.sm,
+    padding:2
+   
+  },
 });
 
 export default OrderCategoriesChip;
+export type { CategoryItem };
