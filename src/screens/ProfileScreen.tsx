@@ -62,8 +62,8 @@ const ProfileScreen: React.FC = () => {
               style={styles.imageBackground}
             >
               <View style={styles.overlay}>
-                <Text style={styles.restaurantName}>
-                  {partnerName}Spice Garden
+                <Text style={styles.restaurantName} numberOfLines={1} >
+                  {partnerName}
                 </Text>
                 <TouchableOpacity activeOpacity={0.8} style={styles.editButton}>
                   <Icon name="edit" size={17} color={colors.textPrimary} />

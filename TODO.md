@@ -1,1 +1,5 @@
-- [x] Edit src/screens/ProfileScreen.tsx to add semi-transparent black overlay background to styles.overlay with backgroundColor: 'rgba(0,0,0,0.5)'
+- [ ] Import dummyOrders in OrdersScreen.tsx
+- [ ] Change state to manage array of orders instead of single status
+- [ ] Replace hardcoded order View with map over orders array
+- [ ] Update button onPress to modify status of specific order
+- [ ] Ensure conditional rendering of action buttons based on each order's status

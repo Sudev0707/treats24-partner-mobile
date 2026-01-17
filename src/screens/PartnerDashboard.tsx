@@ -7,6 +7,9 @@ import {
   Image,
   StatusBar,
 } from 'react-native';
+import { useNavigation } from '@react-navigation/native';
+import { BottomTabNavigationProp } from '@react-navigation/bottom-tabs';
+import { AppTabParamList } from '../navigation/types';
 import { styles } from '../styles/screens/PartnerDashboardStyles';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import colors from '../theme/colors';
@@ -20,6 +23,7 @@ import SectionHeader from '../components/common/SectionHeader';
 import dummyOrders from '../data/dummyOrders';
 
 const PartnerDashboard: React.FC = () => {
+  const navigation = useNavigation<BottomTabNavigationProp<AppTabParamList>>();
   const [isMenuModalVisible, setIsMenuModalVisible] = useState(false);
   const [notificationCount, setNotificationCount] = useState(5);
   const [isActive, setIsActive] = useState(false);
@@ -167,7 +171,7 @@ const PartnerDashboard: React.FC = () => {
         <View style={styles.innerContainer}>
           <NewOrderCard onPress={() => {}} text=" ⚪ 1 New Order" icon=">" />
 
-          <SectionHeader title="Recent Orders" onViewAll={() => {}} />
+          <SectionHeader title="Recent Orders" onViewAll={() => navigation.navigate('Orders')} />
 
           {dummyOrders.map(item => (
             <OrderCard
