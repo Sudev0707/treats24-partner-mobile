@@ -9,11 +9,11 @@ const token = true;
 const RootNavigator = () => {
   return (
     <Stack.Navigator screenOptions={{ headerShown: false }}>
-      {!token ? (
+      {/* {!token ? ( */}
         <Stack.Screen name="Auth" component={AuthRoutes} />
-      ) : (
+      {/* ) : ( */}
         <Stack.Screen name="App" component={AppRoutes} />
-      )}
+      {/* )} */}
     </Stack.Navigator>
   );
 };
